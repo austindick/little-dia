@@ -17,15 +17,20 @@ bash install.sh "$T/fake.zip" > "$T/install.out" || fail "install exited non-zer
 [[ -f "$T/apps/Little Dia.app/Contents/Info.plist" ]] || fail "app not installed"
 grep -q "Little Dia is installed" "$T/install.out" || fail "no success message"
 
-mkdir -p "$T/support/Little Dia" "$T/support/Dia/NativeMessagingHosts" "$T/support/Dia/User Data/NativeMessagingHosts"
+mkdir -p "$T/support/Little Dia" "$T/support/Dia/NativeMessagingHosts" "$T/support/Dia/User Data/NativeMessagingHosts" \
+         "$T/support/Google/Chrome/NativeMessagingHosts"
 touch "$T/support/Dia/NativeMessagingHosts/com.austindick.littledia.bridge.json" \
       "$T/support/Dia/User Data/NativeMessagingHosts/com.austindick.littledia.bridge.json" \
+      "$T/support/Google/Chrome/NativeMessagingHosts/com.austindick.littledia.bridge.json" \
+      "$T/support/Google/Chrome/NativeMessagingHosts/other.host.json" \
       "$T/support/Dia/NativeMessagingHosts/other.host.json"
 bash install.sh --uninstall > "$T/uninstall.out" || fail "uninstall exited non-zero"
 [[ ! -e "$T/apps/Little Dia.app" ]] || fail "app still there"
 [[ ! -e "$T/support/Little Dia" ]] || fail "support folder still there"
 [[ ! -e "$T/support/Dia/NativeMessagingHosts/com.austindick.littledia.bridge.json" ]] || fail "bridge manifest still there"
 [[ ! -e "$T/support/Dia/User Data/NativeMessagingHosts/com.austindick.littledia.bridge.json" ]] || fail "User Data bridge manifest still there"
+[[ ! -e "$T/support/Google/Chrome/NativeMessagingHosts/com.austindick.littledia.bridge.json" ]] || fail "Chrome bridge manifest still there"
+[[ -e "$T/support/Google/Chrome/NativeMessagingHosts/other.host.json" ]] || fail "removed another app's Chrome manifest"
 [[ -e "$T/support/Dia/NativeMessagingHosts/other.host.json" ]] || fail "removed another app's manifest"
 grep -q "Desktop & Dock" "$T/uninstall.out" || fail "no default-browser instruction"
 grep -q "chrome://extensions" "$T/uninstall.out" || fail "no extension instruction"

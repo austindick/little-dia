@@ -57,7 +57,8 @@ uninstall_app() {
   fi
   rm -rf "$APP" "$APP_SUPPORT/Little Dia"
   rm -f "$APP_SUPPORT/Dia/NativeMessagingHosts/com.austindick.littledia.bridge.json" \
-        "$APP_SUPPORT/Dia/User Data/NativeMessagingHosts/com.austindick.littledia.bridge.json"
+        "$APP_SUPPORT/Dia/User Data/NativeMessagingHosts/com.austindick.littledia.bridge.json" \
+        "$APP_SUPPORT/Google/Chrome/NativeMessagingHosts/com.austindick.littledia.bridge.json"
   echo "Little Dia is uninstalled. Two things to finish by hand:"
   echo "  Set Dia as your default browser: System Settings → Desktop & Dock → Default web browser."
   echo "  Remove the Little Dia extension in Dia: chrome://extensions."
