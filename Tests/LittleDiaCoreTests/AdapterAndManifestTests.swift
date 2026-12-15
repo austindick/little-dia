@@ -46,7 +46,8 @@ import Testing
     let support = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
     defer { try? FileManager.default.removeItem(at: support) }
     let written = try NativeHostManifest.install(hostExecutablePath: "/x/littledia-host", adapter: .dia, applicationSupport: support)
-    #expect(written.count == 2)
+    #expect(written.count == 3)
+    #expect(FileManager.default.fileExists(atPath: support.appendingPathComponent("Google/Chrome/NativeMessagingHosts/com.austindick.littledia.bridge.json").path))
     #expect(FileManager.default.fileExists(atPath: support.appendingPathComponent("Dia/NativeMessagingHosts/com.austindick.littledia.bridge.json").path))
     #expect(FileManager.default.fileExists(atPath: support.appendingPathComponent("Dia/User Data/NativeMessagingHosts/com.austindick.littledia.bridge.json").path))
 }

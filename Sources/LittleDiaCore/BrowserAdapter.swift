@@ -27,9 +27,11 @@ public struct BrowserAdapter: Equatable, Sendable {
         self.titleBarColor = titleBarColor
     }
 
-    /// Dia's folder is reported as both of these; installing to both settles which one it reads.
+    /// Dia's folder is reported as the first two, but Dia 1.61.0 was seen reading Chrome's (2026-12-15), even on a Mac
+    /// without Chrome. Installing to all three settles which one it reads.
     public static let dia = BrowserAdapter(name: "Dia", bundleID: "company.thebrowser.dia",
-                                           nativeHostDirectories: ["Dia/NativeMessagingHosts", "Dia/User Data/NativeMessagingHosts"],
+                                           nativeHostDirectories: ["Dia/NativeMessagingHosts", "Dia/User Data/NativeMessagingHosts",
+                                                                  "Google/Chrome/NativeMessagingHosts"],
                                            chromeHeight: 72,   // measured 2026-10-23
                                            userDataDirectory: "Dia/User Data",
                                            // Dia's own designated requirement, narrowed to The Browser Company's team.
